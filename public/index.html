@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Endereços por CEP</title>
+  <style>
+    body { font-family: Arial, sans-serif; max-width: 860px; margin: 40px auto; padding: 0 16px; }
+    h1 { font-size: 1.5rem; }
+    form { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-bottom: 8px; }
+    input { padding: 8px; font-size: 0.95rem; }
+    button { padding: 8px 12px; cursor: pointer; }
+    .acoes-form { grid-column: span 4; display: flex; gap: 8px; }
+    .erro { color: #b00020; }
+    table { width: 100%; border-collapse: collapse; margin-top: 16px; }
+    th, td { border-bottom: 1px solid #ddd; padding: 8px; text-align: left; font-size: 0.9rem; }
+    td button { padding: 4px 8px; margin-right: 4px; }
+    #btn-cancelar { display: none; }
+  </style>
+</head>
+<body>
+  <h1>Endereços por CEP</h1>
+
+  <form id="form-endereco">
+    <input type="text" id="nome" placeholder="Nome (ex: Casa)">
+    <input type="text" id="cep" placeholder="CEP" maxlength="9" required>
+    <input type="text" id="numero" placeholder="Número">
+    <input type="text" id="complemento" placeholder="Complemento">
+    <div class="acoes-form">
+      <button type="submit" id="btn-salvar">Cadastrar</button>
+      <button type="button" id="btn-cancelar">Cancelar edição</button>
+    </div>
+  </form>
+
+  <p id="mensagem"></p>
+
+  <table>
+    <thead>
+      <tr>
+        <th>ID</th><th>Nome</th><th>CEP</th><th>Endereço</th><th>Cidade/UF</th><th>Ações</th>
+      </tr>
+    </thead>
+    <tbody id="lista"></tbody>
+  </table>
+
+  <script src="script.js"></script>
+</body>
+</html>
